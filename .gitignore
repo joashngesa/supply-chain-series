@@ -1,0 +1,13 @@
+# SQLite databases 
+*.db
+*.sqlite
+*.sqlite3
+
+# SQLite temporary/journal files
+*.db-wal
+*.db-shm
+*.sqlite-wal
+*.sqlite-shm
+
+# VS Code noise 
+.vscode/
