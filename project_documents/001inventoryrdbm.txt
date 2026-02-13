@@ -1,0 +1,100 @@
+
+	STRUCTURED LOGIC
+Entity: suppliers
+PK: supplier_id
+Attributes: Name, Country
+
+Entity: orders
+PK: order_id
+FK: pproduct_id → product.product_id
+FK: supplier_id → suppliers.suppliers_id 
+Attributes: order_dates, quantity
+
+Entity: products
+PK: product_id
+Attributes: Name, Category, Price
+
+Entity: inventory
+PK: inventory_id
+FK: product_id → products.products_id
+FK: warehouse_id → warehouses.warehouse_id
+Attributes: stockQty
+
+Entity: Warehouses
+PK: Warehouse_ID
+Attributes: Location, Country
+
+	DATABASE MARKUP LANGUAGE- DBML
+Table Customer {
+	Customer_ID INT [PK]
+	Name TEXT
+	
+   }
+Table Orders {
+	Order_ID INT [PK]
+	Customer_ID INT
+	Order_dates DATE
+	Status TEXT
+	Total_amount NUMERIC
+   }
+REF: Orders.Customer_ID > Customer.Customer_ID
+Table Supplier {
+	Supplier_ID INT [PK]
+	Name TEXT
+	Country TEXT
+   }
+Table Products {
+	Product_ID INT [PK]
+	Supplier_ID INT
+	Name TEXT
+	Category TEXT
+	Price NUMERIC
+   }
+REF: Products.Supplier_ID > Supplier.Supplier_ID
+Table Order_item {
+	Order_item_ID INT [PK]
+	Order_ID INT
+	Product_ID INT
+	Quantity INT
+	Unit_Price NUMERIC
+   }
+REF: Order_item.Order_ID > Order.Order_ID
+REF: Order_item.Product_ID > Products.Product_ID
+Table Warehouses {
+	Warehouse_ID INT [PK]
+	Location TEXT
+	Country TEXT
+   }
+Table Inventory {
+	Inventory_ID INT [PK]
+	Product_ID INT
+	Warehouse_ID INT
+	StockQty INT
+	}
+REF: Inventory.Product_ID > Products.Product_ID 
+REF: Inventory.Warehouses_ID > Warehouses.warehouse_ID 
+
+
+
+	
+	
+	DATA DEPENDENCY FLOW
+ROOTS
+1. Customers
+2. Supplier
+3. Products
+4. Warehouses
+DEPENDENTS
+1. Order(dependent on customer)
+2. Order_item(dependent on order & product)
+3. Inventory(dependent on products & warehouse)
+
+customer ──▶ orders ──▶ order_item
+product  ──▶ order_item
+supplier ──▶ products ──▶ inventory
+warehouse ─▶ inventory
+
+
+ 
+
+ 
