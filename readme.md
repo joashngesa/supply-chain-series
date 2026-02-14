@@ -4,7 +4,7 @@ The notes below answer the questions;
     -What is ignored and why.
 
 SUPPLY CHAIN LEARNING PROJECT.
-This is a project of a retail supply chain with data of customers, suppliers, products, orders, warehouses and inventory. The project is using a mock data for learning purposes.(SQlite was used in the scripts)
+This is a project of a synthetic retail supply chain with data of customers, suppliers, products, orders, warehouses and inventory. The project is using a mock data for learning purposes.(SQlite was used in the scripts)
 
 Order of scripts execution.
 1. 001_schema.sql
